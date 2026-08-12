@@ -2325,10 +2325,16 @@ document.getElementById('buffer-zone-select').addEventListener('change', functio
     const chosenColor = colorMap[radiusNum] || '#10b981';
 
     // 3. Execution Phase: Compute intersecting crime nodes across all stations
+    const seenStationNames = new Set();
     state.data.transit.features.forEach(station => {
-        const sCoords = station.geometry.coordinates; // GeoJSON structure [lng, lat]
-        const sLat = sCoords[1];
-        const sLng = sCoords[0];
+    const sCoords = station.geometry.coordinates;
+    const sLat = sCoords[1];
+    const sLng = sCoords[0];
+    const name = station.properties.STATION?.trim();
+
+    if (seenStationNames.has(name)) return; // skip duplicate Commercial-Broadway/Waterfront entries
+    seenStationNames.add(name);
+
 
         // Draw the visual focused ring on the map surface
         const visualRing = L.circle([sLat, sLng], {
