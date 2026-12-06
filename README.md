@@ -1,4 +1,26 @@
-# Vancouver Data Explorer (Web Dashboard)
+# Vancouver Crime & Transit Data Explorer 🗺️
+
+An interactive, in-browser dashboard that maps **six years of Vancouver Police Department crime data (2020–2025)** around **20 SkyTrain stations**. It shows *when* and *where* crime clusters, and normalizes it by **ambient population** (the people actually present at a place and time, not just residents).
+
+> Research project at Trinity Western University, supervised by Dr. Andrew Park.
+> Team: Eden Lakew, Tanya Aggarwal, Ryan Ficocelli.
+
+<!-- Add a screenshot or GIF here; it's the most important thing on this page. -->
+<!-- ![Dashboard screenshot](docs/screenshot.png) -->
+
+**Stack:** JavaScript · Leaflet · Vite · Python · H3 (hexagonal spatial indexing) · geopy
+
+## 👤 My contributions
+
+- **Temporal analysis drawer** (`temporal.js`): Click a station to see its crime patterns by month, weekday, season or hour, filtered by crime type.
+- **Station ranking table:** A sortable comparison of all 20 stations by crime count, peak hour/day and dominant crime type.
+- **Ambient Crime Rate (ACR) pipeline** (`src/compute_crime_exposure_rate_fast.py`, `src/stream_filter_ambient.py`): Streams a 700 MB+ ambient-population dataset, corrects UTC→Pacific timestamps, and computes crimes per 10,000 people present for five buffer radii **in a single pass**.
+- **Multi-year crime data:** Cleaned and converted the 2021–2025 VPD datasets into per-year JSON layers with a year selector.
+- **Transit layer:** SkyTrain station rendering, popups and station deduplication fixes.
+
+---
+
+## Overview
 
 An interactive, high-performance web dashboard for exploring spatial blocks, real estate properties, crime patterns, and ambient population data near transit stations in Vancouver.
 
@@ -19,7 +41,7 @@ The application is completely static (no backend database or Python server is re
 You need Node.js installed to run the local development server.
 
 ```bash
-cd web_dashboard
+cd dashboard/web_dashboard
 npm install
 npm run dev
 ```
