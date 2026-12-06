@@ -2,8 +2,8 @@
 
 An interactive, in-browser dashboard that maps **six years of Vancouver Police Department crime data (2020–2025)** around **20 SkyTrain stations**. It shows *when* and *where* crime clusters, and normalizes it by **ambient population** (the people actually present at a place and time, not just residents).
 
-> Research project at Trinity Western University, supervised by Dr. Andrew Park.
-> Team: Eden Lakew, Tanya Aggarwal, Ryan Ficocelli.
+> **Eden Lakew** · Student Research Assistant, Trinity Western University
+> Collaborative research project supervised by Dr. Andrew Park.
 
 <!-- Add a screenshot or GIF here; it's the most important thing on this page. -->
 <!-- ![Dashboard screenshot](docs/screenshot.png) -->
